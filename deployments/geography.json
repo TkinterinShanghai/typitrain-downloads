@@ -3,16 +3,16 @@
   "app": "geography",
   "source": {
     "repository": "TkinterinShanghai/TippProgramm",
-    "commit": "7ca74a5fecd442326d806b6bcd68e48707149a01"
+    "commit": "bf50ad7de687dda316a06b63c8dbe777c1f0759b"
   },
   "artifact": {
     "bucket": "trainapps-pages-artifacts",
-    "key": "pages/geography/7ca74a5fecd442326d806b6bcd68e48707149a01/0cf1c144-bf52-4e3d-ad56-eb29e32d319e/a528acdcf480e931be2f228c68eee4105b12e078a59f1acdc3e7af37a1119ca9.tar.gz",
-    "sha256": "a528acdcf480e931be2f228c68eee4105b12e078a59f1acdc3e7af37a1119ca9",
-    "size": 103823425
+    "key": "pages/geography/bf50ad7de687dda316a06b63c8dbe777c1f0759b/1da17a23-67f3-4daf-b3af-4a682f74796b/cc3673d8a6e7e58b3a80c015e7df74e68d1e7c128015e9541ef3bba19ab23d6c.tar.gz",
+    "sha256": "cc3673d8a6e7e58b3a80c015e7df74e68d1e7c128015e9541ef3bba19ab23d6c",
+    "size": 104104840
   },
   "runtime": {
     "pagesFunctions": true
   },
-  "createdAt": "2026-11-27T10:31:48.864Z"
+  "createdAt": "2026-11-30T21:51:01.067Z"
 }
