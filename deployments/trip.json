@@ -3,16 +3,16 @@
   "app": "trip",
   "source": {
     "repository": "TkinterinShanghai/TippProgramm",
-    "commit": "7ca74a5fecd442326d806b6bcd68e48707149a01"
+    "commit": "bf50ad7de687dda316a06b63c8dbe777c1f0759b"
   },
   "artifact": {
     "bucket": "trainapps-pages-artifacts",
-    "key": "pages/trip/7ca74a5fecd442326d806b6bcd68e48707149a01/eb3ac6cc-2df2-4681-834d-be34d4011f09/b40c5c0996e7d6342cf118d983713fb46127f32751077b5726ecd005aac36bdd.tar.gz",
-    "sha256": "b40c5c0996e7d6342cf118d983713fb46127f32751077b5726ecd005aac36bdd",
-    "size": 25469318
+    "key": "pages/trip/bf50ad7de687dda316a06b63c8dbe777c1f0759b/7010b4b9-4619-4536-ab67-7d1439c6de72/175739642a6cf41a50e1cff72f488890fb88b5dbb422956215347e2c2c0de806.tar.gz",
+    "sha256": "175739642a6cf41a50e1cff72f488890fb88b5dbb422956215347e2c2c0de806",
+    "size": 25502929
   },
   "runtime": {
     "pagesFunctions": true
   },
-  "createdAt": "2026-11-27T10:34:27.407Z"
+  "createdAt": "2026-11-30T21:34:35.720Z"
 }
