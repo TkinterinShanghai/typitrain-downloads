@@ -3,16 +3,16 @@
   "app": "music",
   "source": {
     "repository": "TkinterinShanghai/TippProgramm",
-    "commit": "bf50ad7de687dda316a06b63c8dbe777c1f0759b"
+    "commit": "60f2e9816dc67b253a488d6bac475adc15e556a6"
   },
   "artifact": {
     "bucket": "trainapps-pages-artifacts",
-    "key": "pages/music/bf50ad7de687dda316a06b63c8dbe777c1f0759b/65282986-c502-493c-83b1-361281b83070/8090ef09a44c2bbcd50655ee413197f0b4ed8446da6bb9747d3076c5939d4561.tar.gz",
-    "sha256": "8090ef09a44c2bbcd50655ee413197f0b4ed8446da6bb9747d3076c5939d4561",
-    "size": 102749148
+    "key": "pages/music/60f2e9816dc67b253a488d6bac475adc15e556a6/dba04269-0e09-4ae3-80be-94e9e1e52067/17b065f893d07145c56f151727dddea596d8700a96fcb93d8c234c9be45a2cb9.tar.gz",
+    "sha256": "17b065f893d07145c56f151727dddea596d8700a96fcb93d8c234c9be45a2cb9",
+    "size": 102960502
   },
   "runtime": {
     "pagesFunctions": true
   },
-  "createdAt": "2026-11-30T21:21:48.925Z"
+  "createdAt": "2026-12-13T14:15:22.411Z"
 }
