@@ -3,16 +3,16 @@
   "app": "schools",
   "source": {
     "repository": "TkinterinShanghai/TippProgramm",
-    "commit": "7263eb92fa0c6e92b2f88f2eda599a99925773a7"
+    "commit": "628509b2bb10ac5b107e07e2f0ed7d8d611a26da"
   },
   "artifact": {
     "bucket": "trainapps-pages-artifacts",
-    "key": "pages/schools/7263eb92fa0c6e92b2f88f2eda599a99925773a7/b1061d41-a977-4f0f-9fbc-52f84568abbd/15869489149d075f5a5215afae6425d64eb4d9f9af6505b6ef56a6a0a9b89c26.tar.gz",
-    "sha256": "15869489149d075f5a5215afae6425d64eb4d9f9af6505b6ef56a6a0a9b89c26",
-    "size": 11921634
+    "key": "pages/schools/628509b2bb10ac5b107e07e2f0ed7d8d611a26da/f3f5180d-668b-4161-bf32-a1f8dae30c3c/0c3322a6e49c2568ec0bfa2f1ae86dfc5584a805718b5d7f806a6adc5632901b.tar.gz",
+    "sha256": "0c3322a6e49c2568ec0bfa2f1ae86dfc5584a805718b5d7f806a6adc5632901b",
+    "size": 11916075
   },
   "runtime": {
     "pagesFunctions": true
   },
-  "createdAt": "2026-12-14T09:16:14.674Z"
+  "createdAt": "2026-12-14T21:34:07.868Z"
 }
