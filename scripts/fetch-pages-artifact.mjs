@@ -4,7 +4,6 @@ import { createHash } from "node:crypto";
 import {
   createReadStream,
   createWriteStream,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -33,6 +32,39 @@ const APP_IDS = new Set([
 const SHA256 = /^[a-f0-9]{64}$/;
 const COMMIT = /^[a-f0-9]{40}$/;
 const MAX_ARCHIVE_BYTES = 1024 * 1024 * 1024;
+
+// Entries of the control checkout that an artifact must never replace.
+const RESERVED_ENTRIES = new Set([
+  ".git",
+  ".gitignore",
+  "README.md",
+  "deployments",
+  "node_modules",
+  "package.json",
+  "scripts",
+]);
+
+/**
+ * The top-level entries of a verified archive to install: `out/` (the static
+ * site), `functions/` (Pages Functions) and the repository modules the
+ * functions import, wherever the publisher puts them. Only `out/` and
+ * `functions/` are required, so moving a module in the private repository
+ * needs no change here.
+ */
+export function pagesRuntimeEntries(entries) {
+  for (const required of ["out", "functions"]) {
+    if (!entries.includes(required)) {
+      throw new Error(`Artifact is missing Pages runtime content: ${required}`);
+    }
+  }
+  const reserved = entries.filter((entry) => RESERVED_ENTRIES.has(entry));
+  if (reserved.length > 0) {
+    throw new Error(
+      `Artifact contains reserved entries: ${reserved.join(", ")}`,
+    );
+  }
+  return [...entries].sort();
+}
 
 export function validateManifest(manifest, { appId, bucket }) {
   if (manifest?.version !== 1) throw new Error("Unsupported manifest version");
@@ -191,19 +223,7 @@ export async function fetchPagesArtifact({ appId, root = process.cwd() }) {
     ]);
 
     const extractedOutput = join(extracted, "out");
-    const extractedFunctions = join(extracted, "functions");
-    const extractedPackages = join(extracted, "packages");
-    for (const required of [
-      extractedOutput,
-      extractedFunctions,
-      join(extractedPackages, "mcp", "src", "gateway.ts"),
-    ]) {
-      if (!existsSync(required)) {
-        throw new Error(
-          `Artifact is missing Pages runtime content: ${required}`,
-        );
-      }
-    }
+    const runtimeEntries = pagesRuntimeEntries(readdirSync(extracted));
 
     const markerPath = join(extractedOutput, "deployment.json");
     const marker = JSON.parse(readFileSync(markerPath, "utf8"));
@@ -216,14 +236,10 @@ export async function fetchPagesArtifact({ appId, root = process.cwd() }) {
     if (sourceMap)
       throw new Error(`Artifact contains a source map: ${sourceMap}`);
 
-    for (const [source, targetName] of [
-      [extractedOutput, "out"],
-      [extractedFunctions, "functions"],
-      [extractedPackages, "packages"],
-    ]) {
-      const target = resolve(root, targetName);
+    for (const entry of runtimeEntries) {
+      const target = resolve(root, entry);
       rmSync(target, { force: true, recursive: true });
-      renameSync(source, target);
+      renameSync(join(extracted, entry), target);
     }
     console.log(
       `Prepared ${appId} from verified source commit ${manifest.source.commit}.`,

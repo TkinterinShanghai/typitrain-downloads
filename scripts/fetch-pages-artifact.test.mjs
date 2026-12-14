@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { assertSafeArchiveEntries, validateManifest } from "./fetch-pages-artifact.mjs";
+import {
+  assertSafeArchiveEntries,
+  pagesRuntimeEntries,
+  validateManifest,
+} from "./fetch-pages-artifact.mjs";
 import { signedR2Get } from "./r2-sigv4.mjs";
 
 const manifest = {
@@ -61,4 +65,34 @@ test("creates a scoped R2 request without exposing the secret", () => {
     /Credential=access\/20260827\/auto\/s3\/aws4_request/,
   );
   assert.doesNotMatch(request.headers.Authorization, /top-secret/);
+});
+
+test("installs whatever runtime entries the artifact carries", () => {
+  assert.deepEqual(pagesRuntimeEntries(["packages", "out", "functions"]), [
+    "functions",
+    "out",
+    "packages",
+  ]);
+  assert.deepEqual(pagesRuntimeEntries(["functions", "out"]), [
+    "functions",
+    "out",
+  ]);
+});
+
+test("requires the site and its functions", () => {
+  assert.throws(
+    () => pagesRuntimeEntries(["out", "packages"]),
+    /missing Pages runtime content: functions/,
+  );
+  assert.throws(
+    () => pagesRuntimeEntries(["functions"]),
+    /missing Pages runtime content: out/,
+  );
+});
+
+test("never replaces the control checkout", () => {
+  assert.throws(
+    () => pagesRuntimeEntries(["out", "functions", "scripts"]),
+    /reserved entries: scripts/,
+  );
 });
