@@ -3,16 +3,16 @@
   "app": "schools",
   "source": {
     "repository": "TkinterinShanghai/TippProgramm",
-    "commit": "628509b2bb10ac5b107e07e2f0ed7d8d611a26da"
+    "commit": "047a1f64936b68a1614f07849dd6cc45eb5e433f"
   },
   "artifact": {
     "bucket": "trainapps-pages-artifacts",
-    "key": "pages/schools/628509b2bb10ac5b107e07e2f0ed7d8d611a26da/f3f5180d-668b-4161-bf32-a1f8dae30c3c/0c3322a6e49c2568ec0bfa2f1ae86dfc5584a805718b5d7f806a6adc5632901b.tar.gz",
-    "sha256": "0c3322a6e49c2568ec0bfa2f1ae86dfc5584a805718b5d7f806a6adc5632901b",
-    "size": 11916075
+    "key": "pages/schools/047a1f64936b68a1614f07849dd6cc45eb5e433f/e9a1b0c5-9277-4503-9432-3fefb5817367/434fc03ecddf1502928b9fbba933d523fc61e263ffb6c642b5609606c592f119.tar.gz",
+    "sha256": "434fc03ecddf1502928b9fbba933d523fc61e263ffb6c642b5609606c592f119",
+    "size": 11918967
   },
   "runtime": {
     "pagesFunctions": true
   },
-  "createdAt": "2026-12-14T21:34:07.868Z"
+  "createdAt": "2026-12-16T09:59:40.147Z"
 }
